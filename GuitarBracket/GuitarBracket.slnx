@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Core.UnitTests/Core.UnitTests.csproj" Id="c0075cb3-1ef3-41e3-86da-12861eef988b" />
+  <Project Path="Core/Core.csproj" Id="a9480630-6b0a-46dd-8b5b-7c46babf0c7a" />
+  <Project Path="KompasApi/KompasApi.csproj" Id="2461eeb1-6a50-4453-a98b-83c0a71f4554" />
+  <Project Path="UI/UI.csproj" Id="ad0a836e-cab0-496f-adcf-b2cd73cd1e7c" />
+</Solution>
