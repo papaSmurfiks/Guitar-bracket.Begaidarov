@@ -212,6 +212,14 @@ namespace GuitarBracket.KompasApi
             CreateOrThrow(entity, "вырезание");
         }
 
+        /// <summary>
+        /// Возвращает идентификатор базовой плоскости КОМПАС-3D по типу плоскости.
+        /// </summary>
+        /// <param name="plane">Тип плоскости (XOY, XOZ или YOZ).</param>
+        /// <returns>Числовой идентификатор плоскости в API КОМПАС-3D.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Если передан неизвестный тип плоскости.
+        /// </exception>
         private static short GetPlaneId(PlaneType plane)
         {
             switch (plane)
@@ -227,6 +235,14 @@ namespace GuitarBracket.KompasApi
             }
         }
 
+        /// <summary>
+        /// Создаёт объект в модели и выбрасывает исключение, если создание не удалось.
+        /// </summary>
+        /// <param name="entity">Объект КОМПАС-3D, который нужно создать.</param>
+        /// <param name="name">Название объекта для сообщения об ошибке.</param>
+        /// <exception cref="InvalidOperationException">
+        /// Если КОМПАС-3D не смог создать объект.
+        /// </exception>
         private static void CreateOrThrow(ksEntity entity, string name)
         {
             if (!entity.Create())
@@ -236,12 +252,26 @@ namespace GuitarBracket.KompasApi
             }
         }
 
+        /// <summary>
+        /// Создаёт новый объект указанного типа в текущей детали.
+        /// </summary>
+        /// <param name="type">Тип создаваемого объекта.</param>
+        /// <returns>Созданный, но ещё не добавленный в модель объект.</returns>
+        /// <exception cref="InvalidOperationException">
+        /// Если документ не создан.
+        /// </exception>
         private ksEntity CreateEntity(Obj3dType type)
         {
             EnsureDocument();
             return (ksEntity)_part.NewEntity((short)type);
         }
 
+        /// <summary>
+        /// Проверяет, что документ (деталь) создан.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// Если документ не создан.
+        /// </exception>
         private void EnsureDocument()
         {
             if (_part == null)
@@ -250,6 +280,12 @@ namespace GuitarBracket.KompasApi
             }
         }
 
+        /// <summary>
+        /// Проверяет, что текущий эскиз создан.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// Если эскиз не создан.
+        /// </exception>
         private void EnsureSketch()
         {
             if (_currentSketch == null)
