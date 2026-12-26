@@ -14,6 +14,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
+    //TODO: XML-comments
     public partial class MainForm : Form
     {
         /// <summary>
@@ -129,31 +130,42 @@ namespace UI
                 out value);
         }
 
+        //TODO: RSDN
+        //TODO: duplication
         private void lengthTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
         }
 
+        //TODO: RSDN
+        //TODO: duplication
         private void heightTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
         }
 
+        //TODO: RSDN
+        //TODO: duplication
         private void widthTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
         }
 
+        //TODO: RSDN
+        //TODO: duplication
         private void slotDepthTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
         }
 
+        //TODO: RSDN
+        //TODO: duplication
         private void slotWidthTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
         }
 
+        //TODO: RSDN
         private void buildButton_Click(object sender, EventArgs e)
         {
             ValidateAll();

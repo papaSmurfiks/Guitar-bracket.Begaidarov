@@ -15,6 +15,7 @@ namespace GuitarBracket.KompasApi
     /// </summary>
     public class Kompas3DWrapper
     {
+        //TODO: XML-comments
         private const string ProgId = "KOMPAS.Application.5";
 
         private const int MainLineStyle = 1;
@@ -179,6 +180,7 @@ namespace GuitarBracket.KompasApi
             if (symmetric)
             {
                 definition.directionType = (short)Direction_Type.dtBoth;
+                //TODO: RSDN
                 definition.SetSideParam(true, (short)End_Type.etBlind, depth / 2, 0, false);
                 definition.SetSideParam(false, (short)End_Type.etBlind, depth / 2, 0, false);
             }
@@ -205,6 +207,7 @@ namespace GuitarBracket.KompasApi
             definition.directionType = (short)Direction_Type.dtBoth;
             definition.SetSketch(sketch.Entity);
 
+            //TODO: RSDN
             short endType = throughAll ? (short)End_Type.etThroughAll : (short)End_Type.etBlind;
             definition.SetSideParam(true, endType, depth, 0, false);
             definition.SetSideParam(false, endType, depth, 0, false);

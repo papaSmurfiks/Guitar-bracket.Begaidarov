@@ -14,14 +14,19 @@ namespace GuitarBracket.KompasApi
     /// </summary>
     public class GuitarBracketBuilder
     {
+        //TODO: XML-comments
         private const double Thickness = 6;
 
+        //TODO: XML-comments
         private const double HoleDiameter = 4;
 
+        //TODO: XML-comments
         private const double HoleTopOffset = 15;
 
+        //TODO: XML-comments
         private const double HoleSideOffset = 25;
 
+        //TODO: XML-comments
         private readonly Kompas3DWrapper _wrapper = new Kompas3DWrapper();
 
         /// <summary>

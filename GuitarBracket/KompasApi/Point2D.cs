@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace KompasApi
 {
+    //TODO: XML-comments
     public struct Point2D
     {
         /// <summary>

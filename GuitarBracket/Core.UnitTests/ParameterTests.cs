@@ -7,6 +7,7 @@ using NUnit.Framework;
 
 namespace Core.UnitTests
 {
+    //TODO
     /// <summary>
     /// Тесты класса <see cref="Parameter"/>.
     /// </summary>

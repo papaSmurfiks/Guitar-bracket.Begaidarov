@@ -7,7 +7,8 @@ using NUnit.Framework;
 
 namespace Core.UnitTests
 {
-
+    //TODO: XML комментарии не нужны, нужны атрибуты с названиями тестов для 
+    // отображения в тест эксплорере
     /// <summary>
     /// Тесты класса <see cref="BracketParameters"/>.
     /// </summary>

@@ -11,6 +11,7 @@ namespace Core
     /// </summary>
     public class Parameter
     {
+        //TODO: XML-comments
         private double _value;
 
         /// <summary>

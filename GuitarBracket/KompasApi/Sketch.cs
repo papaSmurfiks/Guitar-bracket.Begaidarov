@@ -13,6 +13,7 @@ namespace KompasApi
     /// </summary>
     public class Sketch
     {
+        //TODO: XML-comments
         internal Sketch(
             ksEntity entity,
             ksSketchDefinition definition,
