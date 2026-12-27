@@ -15,17 +15,56 @@ namespace GuitarBracket.KompasApi
     /// </summary>
     public class Kompas3DWrapper
     {
+        /// <summary>
+        /// Идентификатор COM-приложения КОМПАС-3D в реестре (ProgID).
+        /// </summary>
         private const string ProgId = "KOMPAS.Application.5";
 
+        /// <summary>
+        /// Номер стиля линии «Основная» в КОМПАС-3D.
+        /// </summary>
         private const int MainLineStyle = 1;
 
+        /// <summary>
+        /// Главный объект API КОМПАС-3D (приложение).
+        /// </summary>
         private KompasObject _kompas;
 
+        /// <summary>
+        /// Текущий трёхмерный документ.
+        /// </summary>
         private ksDocument3D _document;
 
+        /// <summary>
+        /// Деталь (верхний компонент) текущего документа.
+        /// </summary>
         private ksPart _part;
 
+        /// <summary>
+        /// Эскиз, который сейчас редактируется. Равен null, если редактирование не начато.
+        /// </summary>
         private Sketch _currentSketch;
+
+
+        /// <summary>
+        /// Угол уклона при выдавливании, градусы (уклон не используется).
+        /// </summary>
+        private const double NoDraft = 0;
+
+        /// <summary>
+        /// Направление уклона наружу (при нулевом уклоне не влияет на результат).
+        /// </summary>
+        private const bool DraftOutward = false;
+
+        /// <summary>
+        /// Признак первого направления выдавливания.
+        /// </summary>
+        private const bool FirstDirection = true;
+
+        /// <summary>
+        /// Признак второго направления выдавливания.
+        /// </summary>
+        private const bool SecondDirection = false;
 
         /// <summary>
         /// Подключается к запущенному КОМПАС-3D или запускает его.
@@ -176,16 +215,20 @@ namespace GuitarBracket.KompasApi
             var definition = (ksBaseExtrusionDefinition)entity.GetDefinition();
             definition.SetSketch(sketch.Entity);
 
+            short blind = (short)End_Type.etBlind;
+
             if (symmetric)
             {
+                double halfDepth = depth / 2;
+
                 definition.directionType = (short)Direction_Type.dtBoth;
-                definition.SetSideParam(true, (short)End_Type.etBlind, depth / 2, 0, false);
-                definition.SetSideParam(false, (short)End_Type.etBlind, depth / 2, 0, false);
+                definition.SetSideParam(FirstDirection, blind, halfDepth, NoDraft, DraftOutward);
+                definition.SetSideParam(SecondDirection, blind, halfDepth, NoDraft, DraftOutward);
             }
             else
             {
                 definition.directionType = (short)Direction_Type.dtNormal;
-                definition.SetSideParam(true, (short)End_Type.etBlind, depth, 0, false);
+                definition.SetSideParam(FirstDirection, blind, depth, NoDraft, DraftOutward);
             }
 
             CreateOrThrow(entity, "выдавливание");
@@ -205,7 +248,9 @@ namespace GuitarBracket.KompasApi
             definition.directionType = (short)Direction_Type.dtBoth;
             definition.SetSketch(sketch.Entity);
 
-            short endType = throughAll ? (short)End_Type.etThroughAll : (short)End_Type.etBlind;
+            short endType = throughAll 
+                ? (short)End_Type.etThroughAll 
+                : (short)End_Type.etBlind;
             definition.SetSideParam(true, endType, depth, 0, false);
             definition.SetSideParam(false, endType, depth, 0, false);
 

@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace KompasApi
 {
+    /// <summary>
+    /// Точка на плоскости эскиза (координаты в миллиметрах).
+    /// </summary>
     public struct Point2D
     {
         /// <summary>

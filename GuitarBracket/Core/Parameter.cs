@@ -11,6 +11,9 @@ namespace Core
     /// </summary>
     public class Parameter
     {
+        /// <summary>
+        /// Текущее значение параметра.
+        /// </summary>
         private double _value;
 
         /// <summary>

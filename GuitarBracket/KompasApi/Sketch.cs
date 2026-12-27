@@ -13,6 +13,12 @@ namespace KompasApi
     /// </summary>
     public class Sketch
     {
+        /// <summary>
+        /// Создаёт эскиз.
+        /// </summary>
+        /// <param name="entity">Объект эскиза в модели КОМПАС-3D.</param>
+        /// <param name="definition">Определение эскиза (плоскость, режим редактирования).</param>
+        /// <param name="editor">Двумерный документ для рисования геометрии в эскизе.</param>
         internal Sketch(
             ksEntity entity,
             ksSketchDefinition definition,
@@ -23,10 +29,19 @@ namespace KompasApi
             Editor = editor;
         }
 
+        /// <summary>
+        /// Объект эскиза в модели КОМПАС-3D.
+        /// </summary>
         internal ksEntity Entity { get; }
 
+        /// <summary>
+        /// Определение эскиза: плоскость, начало и завершение редактирования.
+        /// </summary>
         internal ksSketchDefinition Definition { get; }
 
+        /// <summary>
+        /// Двумерный документ, в котором строятся отрезки и окружности эскиза.
+        /// </summary>
         internal ksDocument2D Editor { get; }
     }
 }

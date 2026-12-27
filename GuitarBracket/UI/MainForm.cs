@@ -14,11 +14,11 @@ using System.Windows.Forms;
 
 namespace UI
 {
+    /// <summary>
+    /// Главная форма плагина «Кронштейн для гитары».
+    /// </summary>
     public partial class MainForm : Form
     {
-        /// <summary>
-        /// Главная форма плагина «Кронштейн для гитары».
-        /// </summary>
         private readonly GuitarBracketBuilder _builder = new GuitarBracketBuilder();
 
         private readonly BracketParameters _parameters = new BracketParameters();
@@ -129,56 +129,9 @@ namespace UI
                 out value);
         }
 
-        private void lengthTextBox_TextChanged(object sender, EventArgs e)
+        private void ParameterTextBox_TextChanged(object sender, EventArgs e)
         {
             ValidateAll();
-        }
-
-        private void heightTextBox_TextChanged(object sender, EventArgs e)
-        {
-            ValidateAll();
-        }
-
-        private void widthTextBox_TextChanged(object sender, EventArgs e)
-        {
-            ValidateAll();
-        }
-
-        private void slotDepthTextBox_TextChanged(object sender, EventArgs e)
-        {
-            ValidateAll();
-        }
-
-        private void slotWidthTextBox_TextChanged(object sender, EventArgs e)
-        {
-            ValidateAll();
-        }
-
-        private void buildButton_Click(object sender, EventArgs e)
-        {
-            ValidateAll();
-            if (!string.IsNullOrEmpty(warningsLabel.Text))
-            {
-                return;
-            }
-
-            Cursor = Cursors.WaitCursor;
-            try
-            {
-                _builder.Build(_parameters);
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(
-                    "Не удалось построить модель:" + Environment.NewLine + exception.Message,
-                    Text,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-            finally
-            {
-                Cursor = Cursors.Default;
-            }
         }
 
         private void InitializeFields()
@@ -189,7 +142,10 @@ namespace UI
             _fields[ParameterType.SlotDepth] = (slotDepthTextBox, "Глубина паза (l1)");
             _fields[ParameterType.SlotWidth] = (slotWidthTextBox, "Ширина паза (b1)");
 
-            
+            foreach (KeyValuePair<ParameterType, (TextBox Box, string Title)> field in _fields)
+            {
+                field.Value.Box.TextChanged += ParameterTextBox_TextChanged;
+            }
         }
 
         
@@ -217,5 +173,31 @@ namespace UI
             return null;
         }
 
+        private void BuildButton_Click(object sender, EventArgs e)
+        {
+            ValidateAll();
+            if (!string.IsNullOrEmpty(warningsLabel.Text))
+            {
+                return;
+            }
+
+            Cursor = Cursors.WaitCursor;
+            try
+            {
+                _builder.Build(_parameters);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    "Не удалось построить модель:" + Environment.NewLine + exception.Message,
+                    Text,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+        }
     }
 }

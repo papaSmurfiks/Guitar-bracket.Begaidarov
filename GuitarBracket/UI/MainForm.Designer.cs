@@ -129,7 +129,6 @@
             this.slotDepthTextBox.Name = "slotDepthTextBox";
             this.slotDepthTextBox.Size = new System.Drawing.Size(100, 22);
             this.slotDepthTextBox.TabIndex = 8;
-            this.slotDepthTextBox.TextChanged += new System.EventHandler(this.slotDepthTextBox_TextChanged);
             // 
             // label14
             // 
@@ -146,7 +145,6 @@
             this.slotWidthTextBox.Name = "slotWidthTextBox";
             this.slotWidthTextBox.Size = new System.Drawing.Size(100, 22);
             this.slotWidthTextBox.TabIndex = 9;
-            this.slotWidthTextBox.TextChanged += new System.EventHandler(this.slotWidthTextBox_TextChanged);
             // 
             // label13
             // 
@@ -193,7 +191,6 @@
             this.lengthTextBox.Name = "lengthTextBox";
             this.lengthTextBox.Size = new System.Drawing.Size(100, 22);
             this.lengthTextBox.TabIndex = 0;
-            this.lengthTextBox.TextChanged += new System.EventHandler(this.lengthTextBox_TextChanged);
             // 
             // heightTextBox
             // 
@@ -201,7 +198,6 @@
             this.heightTextBox.Name = "heightTextBox";
             this.heightTextBox.Size = new System.Drawing.Size(100, 22);
             this.heightTextBox.TabIndex = 1;
-            this.heightTextBox.TextChanged += new System.EventHandler(this.heightTextBox_TextChanged);
             // 
             // label1
             // 
@@ -245,7 +241,6 @@
             this.widthTextBox.Name = "widthTextBox";
             this.widthTextBox.Size = new System.Drawing.Size(100, 22);
             this.widthTextBox.TabIndex = 7;
-            this.widthTextBox.TextChanged += new System.EventHandler(this.widthTextBox_TextChanged);
             // 
             // label11
             // 
@@ -309,7 +304,7 @@
             this.buildButton.TabIndex = 28;
             this.buildButton.Text = "Построить";
             this.buildButton.UseVisualStyleBackColor = true;
-            this.buildButton.Click += new System.EventHandler(this.buildButton_Click);
+            this.buildButton.Click += new System.EventHandler(this.BuildButton_Click);
             // 
             // MainForm
             // 
