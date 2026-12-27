@@ -14,9 +14,13 @@ using System.Windows.Forms;
 
 namespace UI
 {
+<<<<<<< HEAD
     /// <summary>
     /// Главная форма плагина «Кронштейн для гитары».
     /// </summary>
+=======
+    //TODO: XML-comments
+>>>>>>> c188bacf61d949d60241eb3018d81e3b7ff1daa9
     public partial class MainForm : Form
     {
         private readonly GuitarBracketBuilder _builder = new GuitarBracketBuilder();
@@ -129,11 +133,76 @@ namespace UI
                 out value);
         }
 
+<<<<<<< HEAD
         private void ParameterTextBox_TextChanged(object sender, EventArgs e)
+=======
+        //TODO: RSDN
+        //TODO: duplication
+        private void lengthTextBox_TextChanged(object sender, EventArgs e)
+>>>>>>> c188bacf61d949d60241eb3018d81e3b7ff1daa9
         {
             ValidateAll();
         }
 
+<<<<<<< HEAD
+=======
+        //TODO: RSDN
+        //TODO: duplication
+        private void heightTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ValidateAll();
+        }
+
+        //TODO: RSDN
+        //TODO: duplication
+        private void widthTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ValidateAll();
+        }
+
+        //TODO: RSDN
+        //TODO: duplication
+        private void slotDepthTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ValidateAll();
+        }
+
+        //TODO: RSDN
+        //TODO: duplication
+        private void slotWidthTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ValidateAll();
+        }
+
+        //TODO: RSDN
+        private void buildButton_Click(object sender, EventArgs e)
+        {
+            ValidateAll();
+            if (!string.IsNullOrEmpty(warningsLabel.Text))
+            {
+                return;
+            }
+
+            Cursor = Cursors.WaitCursor;
+            try
+            {
+                _builder.Build(_parameters);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    "Не удалось построить модель:" + Environment.NewLine + exception.Message,
+                    Text,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+        }
+
+>>>>>>> c188bacf61d949d60241eb3018d81e3b7ff1daa9
         private void InitializeFields()
         {
             _fields[ParameterType.Length] = (lengthTextBox, "Длина кронштейна (L)");

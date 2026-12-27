@@ -14,6 +14,7 @@ namespace GuitarBracket.KompasApi
     /// </summary>
     public class GuitarBracketBuilder
     {
+<<<<<<< HEAD
 
         /// <summary>
         /// Толщина кронштейна S, мм (номинальная толщина листового оргстекла).
@@ -38,6 +39,21 @@ namespace GuitarBracket.KompasApi
         /// <summary>
         /// Обёртка над API КОМПАС-3D для создания документа, эскизов и операций.
         /// </summary>
+=======
+        //TODO: XML-comments
+        private const double Thickness = 6;
+
+        //TODO: XML-comments
+        private const double HoleDiameter = 4;
+
+        //TODO: XML-comments
+        private const double HoleTopOffset = 15;
+
+        //TODO: XML-comments
+        private const double HoleSideOffset = 25;
+
+        //TODO: XML-comments
+>>>>>>> c188bacf61d949d60241eb3018d81e3b7ff1daa9
         private readonly Kompas3DWrapper _wrapper = new Kompas3DWrapper();
 
         /// <summary>

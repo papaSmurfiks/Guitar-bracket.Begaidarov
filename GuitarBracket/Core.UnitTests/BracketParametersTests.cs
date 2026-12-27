@@ -9,6 +9,14 @@ namespace Core.UnitTests
 {
 
     [TestFixture(Description = "Тесты класса BracketParameters")]
+
+    //TODO: XML комментарии не нужны, нужны атрибуты с названиями тестов для 
+    // отображения в тест эксплорере
+    /// <summary>
+    /// Тесты класса <see cref="BracketParameters"/>.
+    /// </summary>
+    [TestFixture]
+
     public class BracketParametersTests
     {
         [TestCase(

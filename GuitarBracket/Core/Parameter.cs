@@ -14,6 +14,7 @@ namespace Core
         /// <summary>
         /// Текущее значение параметра.
         /// </summary>
+        //TODO: XML-comments
         private double _value;
 
         /// <summary>
