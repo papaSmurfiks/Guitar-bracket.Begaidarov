@@ -19,7 +19,6 @@ namespace KompasApi
         /// <param name="entity">Объект эскиза в модели КОМПАС-3D.</param>
         /// <param name="definition">Определение эскиза (плоскость, режим редактирования).</param>
         /// <param name="editor">Двумерный документ для рисования геометрии в эскизе.</param>
-        //TODO: XML-comments
         internal Sketch(
             ksEntity entity,
             ksSketchDefinition definition,

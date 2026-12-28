@@ -66,6 +66,9 @@ namespace GuitarBracket.KompasApi
         /// </summary>
         private const bool SecondDirection = false;
 
+
+        private const short CounterClockwise = 1;
+
         /// <summary>
         /// Подключается к запущенному КОМПАС-3D или запускает его.
         /// </summary>
@@ -337,6 +340,26 @@ namespace GuitarBracket.KompasApi
             {
                 throw new InvalidOperationException("Эскиз не создан.");
             }
+        }
+
+        /// <summary>
+        /// Создаёт дугу в текущем эскизе (против часовой стрелки).
+        /// </summary>
+        /// <param name="center">Центр дуги.</param>
+        /// <param name="radius">Радиус.</param>
+        /// <param name="startAngle">Начальный угол, градусы.</param>
+        /// <param name="endAngle">Конечный угол, градусы.</param>
+        public void CreateArc(Point2D center, double radius, double startAngle, double endAngle)
+        {
+            EnsureSketch();
+            _currentSketch.Editor.ksArcByAngle(
+                center.X,
+                center.Y,
+                radius,
+                startAngle,
+                endAngle,
+                CounterClockwise,
+                MainLineStyle);
         }
     }
 }

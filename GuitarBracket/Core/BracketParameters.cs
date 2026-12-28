@@ -24,6 +24,46 @@ namespace Core
         private readonly Dictionary<ParameterType, Parameter> _parametersDictionary;
 
         /// <summary>
+        /// Минимальный радиус скругления, мм.
+        /// </summary>
+        public const double MinFilletRadius = 2;
+
+        /// <summary>
+        /// Максимальный радиус скругления, мм. Равен отступу h1, чтобы скругление
+        /// верхнего угла стенки не задевало крепёжные отверстия.
+        /// </summary>
+        public const double MaxFilletRadius = 10;
+
+        /// <summary>
+        /// Радиус скругления по умолчанию, мм.
+        /// </summary>
+        public const double DefaultFilletRadius = 5;
+
+        /// <summary>
+        /// Сообщение об ошибке зависимости l1 и L (формулировка из ТЗ).
+        /// </summary>
+        public const string SlotDepthErrorMessage =
+            "Глубина паза слишком велика для заданной длины кронштейна "
+            + "(минимальная толщина стенки — 20 мм)";
+
+        /// <summary>
+        /// Сообщение об ошибке зависимости b1 и B (формулировка из ТЗ).
+        /// </summary>
+        public const string SlotWidthErrorMessage =
+            "Ширина паза слишком велика для заданной ширины кронштейна "
+            + "(минимальная толщина каждой боковой стенки — 20 мм)";
+
+        /// <summary>
+        /// Скруглять ли внешние углы.
+        /// </summary>
+        public bool IsOuterFilletEnabled { get; set; }
+
+        /// <summary>
+        /// Скруглять ли углы дна паза.
+        /// </summary>
+        public bool IsSlotFilletEnabled { get; set; }
+
+        /// <summary>
         /// Создаёт параметры с диапазонами и значениями по умолчанию.
         /// </summary>
         public BracketParameters()
@@ -35,6 +75,10 @@ namespace Core
                 { ParameterType.Width, new Parameter(100, 120, 110) },
                 { ParameterType.SlotDepth, new Parameter(70, 90, 80) },
                 { ParameterType.SlotWidth, new Parameter(60, 80, 70) },
+                { ParameterType.OuterFilletRadius, 
+                    new Parameter(MinFilletRadius, MaxFilletRadius, DefaultFilletRadius) },
+                { ParameterType.SlotFilletRadius,
+                    new Parameter(MinFilletRadius, MaxFilletRadius, DefaultFilletRadius) },
             };
         }
 

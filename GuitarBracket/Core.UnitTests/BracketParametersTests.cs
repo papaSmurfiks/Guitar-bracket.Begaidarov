@@ -9,14 +9,6 @@ namespace Core.UnitTests
 {
 
     [TestFixture(Description = "Тесты класса BracketParameters")]
-
-    //TODO: XML комментарии не нужны, нужны атрибуты с названиями тестов для 
-    // отображения в тест эксплорере
-    /// <summary>
-    /// Тесты класса <see cref="BracketParameters"/>.
-    /// </summary>
-    [TestFixture]
-
     public class BracketParametersTests
     {
         [TestCase(
@@ -34,6 +26,12 @@ namespace Core.UnitTests
         [TestCase(
             ParameterType.SlotWidth, 60.0, 80.0, 70.0,
             TestName = "Конструктор: ширина паза b1 — диапазон 60–80, начальное 70")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 2.0, 10.0, 5.0,
+            TestName = "Конструктор: радиус внешних углов R1 — диапазон 2–10, начальное 5")]
+        [TestCase(
+            ParameterType.SlotFilletRadius, 2.0, 10.0, 5.0,
+            TestName = "Конструктор: радиус углов паза R2 — диапазон 2–10, начальное 5")]
         public void Constructor_Default_SetsRangesAndInitialValues(
             ParameterType type,
             double min,
@@ -93,6 +91,18 @@ namespace Core.UnitTests
         [TestCase(
             ParameterType.SlotWidth, 81.0,
             TestName = "SetValue: ширина паза 81 больше максимума — исключение")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 1.9,
+            TestName = "SetValue: радиус R1 1,9 меньше минимума — исключение")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 10.1,
+            TestName = "SetValue: радиус R1 10,1 больше максимума — исключение")]
+        [TestCase(
+            ParameterType.SlotFilletRadius, 1.9,
+            TestName = "SetValue: радиус R2 1,9 меньше минимума — исключение")]
+        [TestCase(
+            ParameterType.SlotFilletRadius, 10.1,
+            TestName = "SetValue: радиус R2 10,1 больше максимума — исключение")]
         public void SetValue_OutOfRange_ThrowsArgumentOutOfRangeException(
             ParameterType type,
             double value)
@@ -138,6 +148,18 @@ namespace Core.UnitTests
         [TestCase(
             ParameterType.SlotWidth, 59.9, false,
             TestName = "ValidationParameter: ширина паза 59,9 — недопустима")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 2.0, true,
+            TestName = "ValidationParameter: радиус R1 2 (нижняя граница) — допустим")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 10.0, true,
+            TestName = "ValidationParameter: радиус R1 10 (верхняя граница) — допустим")]
+        [TestCase(
+            ParameterType.OuterFilletRadius, 10.01, false,
+            TestName = "ValidationParameter: радиус R1 10,01 — недопустим")]
+        [TestCase(
+            ParameterType.SlotFilletRadius, 1.99, false,
+            TestName = "ValidationParameter: радиус R2 1,99 — недопустим")]
         public void ValidationParameter_VariousValues_ReturnsExpected(
             ParameterType type,
             double value,
@@ -200,6 +222,117 @@ namespace Core.UnitTests
             parameters.SetValue(ParameterType.SlotWidth, slotWidth);
 
             Assert.That(parameters.IsSlotWidthDependencyValid(), Is.EqualTo(expected));
+        }
+
+
+        [TestCase(
+    ParameterType.OuterFilletRadius, 2.0,
+    TestName = "SetValue: радиус R1 2 (минимум) — принимается")]
+        [TestCase(
+    ParameterType.OuterFilletRadius, 10.0,
+    TestName = "SetValue: радиус R1 10 (максимум) — принимается")]
+        [TestCase(
+    ParameterType.SlotFilletRadius, 2.0,
+    TestName = "SetValue: радиус R2 2 (минимум) — принимается")]
+        [TestCase(
+    ParameterType.SlotFilletRadius, 10.0,
+    TestName = "SetValue: радиус R2 10 (максимум) — принимается")]
+        public void SetValue_FilletRadiusInRange_ChangesValue(
+    ParameterType type,
+    double value)
+        {
+            var parameters = new BracketParameters();
+
+            parameters.SetValue(type, value);
+
+            Assert.That(parameters.GetValue(type), Is.EqualTo(value));
+        }
+
+        [Test(Description = "По умолчанию оба скругления выключены")]
+        public void Constructor_Default_FilletsAreDisabled()
+        {
+            var parameters = new BracketParameters();
+
+            Assert.That(parameters.IsOuterFilletEnabled, Is.False);
+            Assert.That(parameters.IsSlotFilletEnabled, Is.False);
+        }
+
+        [Test(Description = "Флажки скруглений включаются, выключаются и не зависят друг от друга")]
+        public void FilletFlags_SetAndReset_AreIndependent()
+        {
+            var parameters = new BracketParameters();
+
+            parameters.IsOuterFilletEnabled = true;
+            Assert.That(parameters.IsOuterFilletEnabled, Is.True);
+            Assert.That(parameters.IsSlotFilletEnabled, Is.False);
+
+            parameters.IsSlotFilletEnabled = true;
+            parameters.IsOuterFilletEnabled = false;
+            Assert.That(parameters.IsOuterFilletEnabled, Is.False);
+            Assert.That(parameters.IsSlotFilletEnabled, Is.True);
+        }
+
+        [Test(Description = "Константы скруглений имеют ожидаемые значения")]
+        public void Constants_FilletValues_AreExpected()
+        {
+            Assert.That(BracketParameters.MinFilletRadius, Is.EqualTo(2));
+            Assert.That(BracketParameters.MaxFilletRadius, Is.EqualTo(10));
+            Assert.That(BracketParameters.DefaultFilletRadius, Is.EqualTo(5));
+        }
+
+        [Test(Description = "Максимальный радиус меньше минимальной толщины стенок")]
+        public void Constants_MaxFilletRadius_LessThanMinWallThickness()
+        {
+            Assert.That(
+                BracketParameters.MaxFilletRadius,
+                Is.LessThan(BracketParameters.MinSideWallThickness));
+            Assert.That(
+                BracketParameters.MaxFilletRadius,
+                Is.LessThan(BracketParameters.MinBackWallThickness));
+        }
+
+        [Test(Description = "Диапазон радиуса не зависит от остальных параметров")]
+        public void FilletRadiusRange_OtherParametersChanged_RangeNotChanged()
+        {
+            var parameters = new BracketParameters();
+
+            parameters.SetValue(ParameterType.Length, 90);
+            parameters.SetValue(ParameterType.SlotDepth, 70);
+            parameters.SetValue(ParameterType.Width, 100);
+            parameters.SetValue(ParameterType.SlotWidth, 60);
+
+            Parameter outer = parameters.GetParameter(ParameterType.OuterFilletRadius);
+            Parameter slot = parameters.GetParameter(ParameterType.SlotFilletRadius);
+            Assert.That(outer.MinValue, Is.EqualTo(2));
+            Assert.That(outer.MaxValue, Is.EqualTo(10));
+            Assert.That(slot.MinValue, Is.EqualTo(2));
+            Assert.That(slot.MaxValue, Is.EqualTo(10));
+        }
+
+        [Test(Description = "Максимальные радиусы не нарушают проверку зависимостей паза")]
+        public void Dependencies_MaxFilletRadius_DoNotAffectSlotChecks()
+        {
+            var parameters = new BracketParameters();
+            parameters.SetValue(ParameterType.OuterFilletRadius, 10);
+            parameters.SetValue(ParameterType.SlotFilletRadius, 10);
+
+            Assert.That(parameters.IsSlotDepthDependencyValid(), Is.True);
+            Assert.That(parameters.IsSlotWidthDependencyValid(), Is.True);
+        }
+
+        [Test(Description = "Тексты ошибок совпадают с формулировками из ТЗ")]
+        public void ErrorMessages_MatchSpecification()
+        {
+            Assert.That(
+                BracketParameters.SlotDepthErrorMessage,
+                Is.EqualTo(
+                    "Глубина паза слишком велика для заданной длины кронштейна "
+                    + "(минимальная толщина стенки — 20 мм)"));
+            Assert.That(
+                BracketParameters.SlotWidthErrorMessage,
+                Is.EqualTo(
+                    "Ширина паза слишком велика для заданной ширины кронштейна "
+                    + "(минимальная толщина каждой боковой стенки — 20 мм)"));
         }
     }
 }

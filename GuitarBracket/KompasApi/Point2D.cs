@@ -9,7 +9,6 @@ namespace KompasApi
     /// <summary>
     /// Точка на плоскости эскиза (координаты в миллиметрах).
     /// </summary>
-    //TODO: XML-comments
     public struct Point2D
     {
         /// <summary>

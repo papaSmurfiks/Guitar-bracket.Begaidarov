@@ -8,11 +8,6 @@ using NUnit.Framework;
 namespace Core.UnitTests
 {
     [TestFixture(Description = "Тесты класса Parameter")]
-    //TODO
-    /// <summary>
-    /// Тесты класса <see cref="Parameter"/>.
-    /// </summary>
-    [TestFixture]
     public class ParameterTests
     {
         [TestCase(TestName = "Конструктор: корректные аргументы задают границы и значение")]

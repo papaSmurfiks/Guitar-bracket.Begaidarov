@@ -25,5 +25,11 @@ namespace Core
 
         /// <summary>Ширина паза b1.</summary>
         SlotWidth,
+
+        /// <summary>Радиус скругления внешних углов.</summary>
+        OuterFilletRadius,
+
+        /// <summary>Радиус скругления дна паза.</summary>
+        SlotFilletRadius,
     }
 }
